@@ -1,0 +1,17 @@
+<?xml version="1.1" encoding="UTF-8" standalone="no"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <!-- Database scripts -->
+    <include file="classpath:liquibase/changelog/database/2025-11-10-create-tables.xml"/>
+
+    <!-- Data scripts -->
+    <include file="classpath:liquibase/changelog/configuration/configuration-weather-roll-rule.xml"/>
+    <include file="classpath:liquibase/changelog/configuration/configuration-wind-roll-rule.xml"/>
+    <include file="classpath:liquibase/changelog/configuration/configuration-wind-direction-roll-rule.xml"/>
+    <include file="classpath:liquibase/changelog/configuration/configuration-role.xml"/>
+
+</databaseChangeLog>

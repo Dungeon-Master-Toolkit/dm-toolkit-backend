@@ -1,0 +1,214 @@
+<?xml version="1.1" encoding="UTF-8" standalone="no"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog" xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext" xmlns:pro="http://www.liquibase.org/xml/ns/pro" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-4.1.xsd http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.1.xsd">
+    <changeSet author="dawid.gorkiewicz" id="1762814757724-1">
+        <createTable tableName="refresh_token">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="refresh_tokenPK"/>
+            </column>
+            <column name="creation_date" type="TIMESTAMP(6) WITHOUT TIME ZONE">
+                <constraints nullable="false"/>
+            </column>
+            <column name="modification_date" type="TIMESTAMP(6) WITHOUT TIME ZONE">
+                <constraints nullable="false"/>
+            </column>
+            <column name="version" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="expiry_date" type="TIMESTAMP(6) WITHOUT TIME ZONE">
+                <constraints nullable="false"/>
+            </column>
+            <column name="token" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="user_data_id" type="BIGINT"/>
+        </createTable>
+    </changeSet>
+    <changeSet author="dawid.gorkiewicz" id="1762814757724-2">
+        <createTable tableName="role">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="rolePK"/>
+            </column>
+            <column name="creation_date" type="TIMESTAMP(6) WITHOUT TIME ZONE">
+                <constraints nullable="false"/>
+            </column>
+            <column name="modification_date" type="TIMESTAMP(6) WITHOUT TIME ZONE">
+                <constraints nullable="false"/>
+            </column>
+            <column name="version" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="name" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+    <changeSet author="dawid.gorkiewicz" id="1762814757724-3">
+        <createTable tableName="session">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="sessionPK"/>
+            </column>
+            <column name="creation_date" type="TIMESTAMP(6) WITHOUT TIME ZONE">
+                <constraints nullable="false"/>
+            </column>
+            <column name="modification_date" type="TIMESTAMP(6) WITHOUT TIME ZONE">
+                <constraints nullable="false"/>
+            </column>
+            <column name="version" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="name" type="VARCHAR(255)"/>
+            <column name="session_state_id" type="BIGINT"/>
+            <column name="user_data_id" type="BIGINT"/>
+        </createTable>
+    </changeSet>
+    <changeSet author="dawid.gorkiewicz" id="1762814757724-4">
+        <createTable tableName="session_state">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="session_statePK"/>
+            </column>
+            <column name="creation_date" type="TIMESTAMP(6) WITHOUT TIME ZONE">
+                <constraints nullable="false"/>
+            </column>
+            <column name="modification_date" type="TIMESTAMP(6) WITHOUT TIME ZONE">
+                <constraints nullable="false"/>
+            </column>
+            <column name="version" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="hour" type="INTEGER">
+                <constraints nullable="false"/>
+            </column>
+            <column name="minute" type="INTEGER">
+                <constraints nullable="false"/>
+            </column>
+            <column name="weather" type="VARCHAR(255)"/>
+            <column name="wind" type="VARCHAR(255)"/>
+            <column name="wind_direction" type="VARCHAR(255)"/>
+        </createTable>
+    </changeSet>
+    <changeSet author="dawid.gorkiewicz" id="1762814757724-5">
+        <createTable tableName="user_data">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="user_dataPK"/>
+            </column>
+            <column name="creation_date" type="TIMESTAMP(6) WITHOUT TIME ZONE">
+                <constraints nullable="false"/>
+            </column>
+            <column name="modification_date" type="TIMESTAMP(6) WITHOUT TIME ZONE">
+                <constraints nullable="false"/>
+            </column>
+            <column name="version" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="email" type="VARCHAR(255)"/>
+            <column name="password" type="VARCHAR(255)"/>
+            <column name="username" type="VARCHAR(255)"/>
+        </createTable>
+    </changeSet>
+    <changeSet author="dawid.gorkiewicz" id="1762814757724-6">
+        <createTable tableName="user_role">
+            <column name="user_id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="user_rolePK"/>
+            </column>
+            <column name="role_id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="user_rolePK"/>
+            </column>
+        </createTable>
+    </changeSet>
+    <changeSet author="dawid.gorkiewicz" id="1762814757724-7">
+        <createTable tableName="weather_roll_rule">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="weather_roll_rulePK"/>
+            </column>
+            <column name="creation_date" type="TIMESTAMP(6) WITHOUT TIME ZONE">
+                <constraints nullable="false"/>
+            </column>
+            <column name="modification_date" type="TIMESTAMP(6) WITHOUT TIME ZONE">
+                <constraints nullable="false"/>
+            </column>
+            <column name="version" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="current_weather" type="VARCHAR(255)"/>
+            <column name="result_weather" type="VARCHAR(255)"/>
+            <column name="roll_from" type="INTEGER">
+                <constraints nullable="false"/>
+            </column>
+            <column name="roll_to" type="INTEGER">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+    <changeSet author="dawid.gorkiewicz" id="1762814757724-8">
+        <createTable tableName="wind_direction_roll_rule">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="wind_direction_roll_rulePK"/>
+            </column>
+            <column name="creation_date" type="TIMESTAMP(6) WITHOUT TIME ZONE">
+                <constraints nullable="false"/>
+            </column>
+            <column name="modification_date" type="TIMESTAMP(6) WITHOUT TIME ZONE">
+                <constraints nullable="false"/>
+            </column>
+            <column name="version" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="current_wind_direction" type="VARCHAR(255)"/>
+            <column name="result_wind_direction" type="VARCHAR(255)"/>
+            <column name="roll_from" type="INTEGER">
+                <constraints nullable="false"/>
+            </column>
+            <column name="roll_to" type="INTEGER">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+    <changeSet author="dawid.gorkiewicz" id="1762814757724-9">
+        <createTable tableName="wind_roll_rule">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="wind_roll_rulePK"/>
+            </column>
+            <column name="creation_date" type="TIMESTAMP(6) WITHOUT TIME ZONE">
+                <constraints nullable="false"/>
+            </column>
+            <column name="modification_date" type="TIMESTAMP(6) WITHOUT TIME ZONE">
+                <constraints nullable="false"/>
+            </column>
+            <column name="version" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="current_wind" type="VARCHAR(255)"/>
+            <column name="result_wind" type="VARCHAR(255)"/>
+            <column name="roll_from" type="INTEGER">
+                <constraints nullable="false"/>
+            </column>
+            <column name="roll_to" type="INTEGER">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+    <changeSet author="dawid.gorkiewicz" id="1762814757724-10">
+        <addUniqueConstraint columnNames="token" constraintName="UC_REFRESH_TOKENTOKEN_COL" tableName="refresh_token"/>
+    </changeSet>
+    <changeSet author="dawid.gorkiewicz" id="1762814757724-11">
+        <addUniqueConstraint columnNames="email" constraintName="UKdhxuydjj5l1vds6s9eex23dcr" tableName="user_data"/>
+    </changeSet>
+    <changeSet author="dawid.gorkiewicz" id="1762814757724-12">
+        <addUniqueConstraint columnNames="username" constraintName="UKnlc4atex50p892vsfhwccm336" tableName="user_data"/>
+    </changeSet>
+    <changeSet author="dawid.gorkiewicz" id="1762814757724-13">
+        <addForeignKeyConstraint baseColumnNames="user_data_id" baseTableName="session" constraintName="FK22hpddyf5862g429o30ekdtqi" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="user_data" validate="true"/>
+    </changeSet>
+    <changeSet author="dawid.gorkiewicz" id="1762814757724-14">
+        <addForeignKeyConstraint baseColumnNames="user_data_id" baseTableName="refresh_token" constraintName="FK8gcisudbeh7vrccr26w8odsc8" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="user_data" validate="true"/>
+    </changeSet>
+    <changeSet author="dawid.gorkiewicz" id="1762814757724-15">
+        <addForeignKeyConstraint baseColumnNames="role_id" baseTableName="user_role" constraintName="FKa68196081fvovjhkek5m97n3y" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="role" validate="true"/>
+    </changeSet>
+    <changeSet author="dawid.gorkiewicz" id="1762814757724-16">
+        <addForeignKeyConstraint baseColumnNames="session_state_id" baseTableName="session" constraintName="FKnfnx0wp2od6f3exb4yfus3cq0" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="session_state" validate="true"/>
+    </changeSet>
+    <changeSet author="dawid.gorkiewicz" id="1762814757724-17">
+        <addForeignKeyConstraint baseColumnNames="user_id" baseTableName="user_role" constraintName="FKp22died80dx5melwhyfwxbkcn" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="user_data" validate="true"/>
+    </changeSet>
+</databaseChangeLog>
