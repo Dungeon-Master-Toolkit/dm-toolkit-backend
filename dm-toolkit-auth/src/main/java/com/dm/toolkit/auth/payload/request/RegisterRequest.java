@@ -6,8 +6,6 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-import java.util.Set;
-
 @Getter
 @Setter
 @AllArgsConstructor
@@ -22,7 +20,4 @@ public class RegisterRequest {
 
     @NotNull
     private String email;
-
-    @NotNull
-    private Set<String> roles;
 }

@@ -2,6 +2,7 @@ package com.dm.toolkit.auth.service.impl;
 
 import com.dm.toolkit.auth.domain.entity.RefreshToken;
 import com.dm.toolkit.auth.domain.entity.UserData;
+import com.dm.toolkit.auth.domain.factory.UserDataFactory;
 import com.dm.toolkit.auth.payload.request.LoginRequest;
 import com.dm.toolkit.auth.payload.request.RegisterRequest;
 import com.dm.toolkit.auth.persistence.repository.UserDataJpaRepository;
@@ -15,7 +16,6 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
-import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -31,16 +31,17 @@ public class AuthServiceImpl implements AuthService {
 
     private final UserDataJpaRepository userDataJpaRepository;
 
-    private final PasswordEncoder encoder;
+    private final UserDataFactory userDataFactory;
+
 
     public AuthServiceImpl(RefreshTokenService refreshTokenService, JwtService jwtService,
                            AuthenticationManager authenticationManager, UserDataJpaRepository userDataJpaRepository,
-                           PasswordEncoder encoder) {
+                           UserDataFactory userDataFactory) {
         this.refreshTokenService = refreshTokenService;
         this.jwtService = jwtService;
         this.authenticationManager = authenticationManager;
         this.userDataJpaRepository = userDataJpaRepository;
-        this.encoder = encoder;
+        this.userDataFactory = userDataFactory;
     }
 
     @Override
@@ -71,7 +72,9 @@ public class AuthServiceImpl implements AuthService {
     @Transactional
     @Override
     public UserData registerNewUser(RegisterRequest registerRequest) {
-        UserData userData = new UserData(registerRequest.getUsername(), encoder.encode(registerRequest.getPassword()),
+        UserData userData = userDataFactory.createNewUser(
+                registerRequest.getUsername(),
+                registerRequest.getPassword(),
                 registerRequest.getEmail());
 
         return userDataJpaRepository.save(userData);

@@ -36,10 +36,11 @@ public class UserData extends AbstractEntity {
     )
     private Set<Role> roles = new HashSet<>();
 
-    public UserData(String username, String password, String email) {
+    public UserData(String username, String password, String email, Set<Role> roles) {
         this.username = username;
         this.password = password;
         this.email = email;
+        this.roles = roles;
     }
 
     public List<String> getRoleNames() {
