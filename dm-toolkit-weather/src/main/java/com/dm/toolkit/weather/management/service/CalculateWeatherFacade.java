@@ -1,5 +1,6 @@
 package com.dm.toolkit.weather.management.service;
 
+import com.dm.toolkit.auth.service.impl.CurrentUserService;
 import com.dm.toolkit.weather.management.business.bo.SessionBusinessObject;
 import com.dm.toolkit.weather.management.business.repository.SessionRepository;
 import com.dm.toolkit.weather.management.dto.request.RollWeatherRequest;
@@ -9,6 +10,7 @@ import jakarta.transaction.Transactional;
 
 public class CalculateWeatherFacade {
 
+    private final CurrentUserService currentUserService;
     private final SessionRepository sessionRepository;
     private final CurrentWeatherDtoMapper currentWeatherDtoMapper;
     private final CalculateWeatherService calculateWeatherService;
@@ -16,12 +18,14 @@ public class CalculateWeatherFacade {
     private final CalculateWindDirectionService calculateWindDirectionService;
     private final CalculateTimeService calculateTimeService;
 
-    public CalculateWeatherFacade(SessionRepository sessionRepository,
+    public CalculateWeatherFacade(CurrentUserService currentUserService,
+                                  SessionRepository sessionRepository,
                                   CurrentWeatherDtoMapper currentWeatherDtoMapper,
                                   CalculateWeatherService calculateWeatherService,
                                   CalculateWindService calculateWindService,
                                   CalculateWindDirectionService calculateWindDirectionService,
                                   CalculateTimeService calculateTimeService) {
+        this.currentUserService = currentUserService;
         this.sessionRepository = sessionRepository;
         this.currentWeatherDtoMapper = currentWeatherDtoMapper;
         this.calculateWeatherService = calculateWeatherService;
@@ -32,8 +36,7 @@ public class CalculateWeatherFacade {
 
     @Transactional
     public CurrentWeatherResponse calculateWeather(RollWeatherRequest rollWeatherRequest) {
-        SessionBusinessObject sessionBusinessObject = sessionRepository.findByUserDataId(1L); // TODO: Handle user ids
-
+        SessionBusinessObject sessionBusinessObject = sessionRepository.findByUserDataId(currentUserService.getCurrentUser().getId());
 
         sessionBusinessObject = sessionBusinessObject.changeWeather(calculateWeatherService.calculateWeather(
                         rollWeatherRequest.weatherRoll(),

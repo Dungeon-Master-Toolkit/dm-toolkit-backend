@@ -18,7 +18,6 @@ public class SessionRepositoryImpl implements SessionRepository {
 
     @Override
     public SessionBusinessObject save(SessionBusinessObject session) {
-        System.out.println("lala");
         return sessionMapper.toBO(sessionJpaRepository.save(sessionMapper.toEntity(session)));
     }
 

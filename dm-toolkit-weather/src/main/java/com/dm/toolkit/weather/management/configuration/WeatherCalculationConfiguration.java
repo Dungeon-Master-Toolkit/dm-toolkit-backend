@@ -81,13 +81,14 @@ public class WeatherCalculationConfiguration {
     }
 
     @Bean
-    public CalculateWeatherFacade calculateWeatherFacade(SessionRepository sessionRepository,
+    public CalculateWeatherFacade calculateWeatherFacade(CurrentUserService currentUserService,
+                                                         SessionRepository sessionRepository,
                                                          CurrentWeatherDtoMapper currentWeatherDtoMapper,
                                                          CalculateWeatherService calculateWeatherService,
                                                          CalculateWindService calculateWindService,
                                                          CalculateWindDirectionService calculateWindDirectionService,
                                                          CalculateTimeService calculateTimeService) {
-        return new CalculateWeatherFacade(sessionRepository, currentWeatherDtoMapper, calculateWeatherService,
+        return new CalculateWeatherFacade(currentUserService, sessionRepository, currentWeatherDtoMapper, calculateWeatherService,
                 calculateWindService, calculateWindDirectionService, calculateTimeService);
     }
 
